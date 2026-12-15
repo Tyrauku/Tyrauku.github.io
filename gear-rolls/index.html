@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear roll ranges</title>
+<meta name="claude:search" content="Gear reference for Invokers: Titan Legacy. Click a relic or accessory slot icon (weapon, helmet, pauldrons, amulet and more) to see every main stat it can have with values at 1 to 6 stars, and every substat it can roll with its roll range at the chosen star. Stats only one piece can have are highlighted. Dark graphite page with gold condensed headings and in-game icons, like a gear database or item compendium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Tyrauku look (Trophy Hall / Tools hub): graphite + ember glow, gold lattice, one gold accent, silver over gold. */
+:root{
+ --ink:#09090b;--panel-hi:#17171b;--line:#3e3e44;--line-soft:#26262b;
+ --text:#f2f2f3;--muted:#9a9aa3;--faint:#6b6b74;
+ --gold:#e4be5c;--gold-dk:#9c6a22;--gold-lt:#eedaa8;--on-gold:#281604;
+ --edge:rgba(228,190,92,.30);--ember:rgba(214,120,48,.20);
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+ --body:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--text);font:15px/1.6 var(--body);background-color:#0b0b0d;overflow-x:clip;
+ background-image:radial-gradient(ellipse 85% 55% at 50% -14%,var(--ember),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 50% 115%,rgba(228,190,92,.06),transparent 70%),
+  repeating-linear-gradient(60deg,rgba(228,190,92,.028) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(-60deg,rgba(228,190,92,.028) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(0deg,rgba(228,190,92,.018) 0 1px,transparent 1px 33px);
+ background-attachment:fixed}
+a{color:var(--gold-lt)}
+p{margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 72px;display:flex;flex-direction:column;gap:34px}
+.goldt{background:linear-gradient(180deg,var(--gold-lt) 0%,var(--gold) 48%,var(--gold-dk) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.silvert{background:linear-gradient(180deg,#fff 0%,#dcdce0 55%,#a9a9b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}.small{font-size:13px;line-height:1.55}
+.scroll{overflow-x:auto}
+
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 14px;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,var(--edge),transparent) 1}
+.brand .word{font:900 26px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--body);color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:rgba(0,0,0,.25)}
+.pill:hover{border-color:var(--gold)}
+.pill svg{width:18px;height:13px;flex:none}
+
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hero h1{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88}
+.hero h1 span{display:block}
+.hero .l1{font-size:clamp(26px,5vw,40px);letter-spacing:.14em}
+.hero .l2{font-size:clamp(50px,11vw,92px);letter-spacing:.02em;filter:drop-shadow(0 0 18px rgba(228,190,92,.28)) drop-shadow(0 3px 0 rgba(0,0,0,.6))}
+.hero p{color:var(--muted);max-width:56ch}
+.rule{display:flex;align-items:center;gap:10px;width:min(420px,90%)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule i{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--gold)}
+
+.panel{border:1px solid var(--edge);border-radius:8px;padding:clamp(16px,2.6vw,24px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.55);
+ --c:var(--gold);--s:16px;--w:2px;
+ background:linear-gradient(var(--c),var(--c)) top left/var(--s) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) top left/var(--w) var(--s) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--s) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) top right/var(--w) var(--s) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--s) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) bottom left/var(--w) var(--s) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--s) var(--w) no-repeat,linear-gradient(var(--c),var(--c)) bottom right/var(--w) var(--s) no-repeat,
+  linear-gradient(180deg,rgba(36,33,34,.94),rgba(15,14,16,.97))}
+.lbl{display:block;font:800 14px/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt);margin:0 0 10px}
+
+/* slot picker */
+.picker{display:grid;gap:18px}
+.group{display:grid;gap:8px}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.slots.acc{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:760px){.slots,.slots.acc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border-radius:8px;border:1px solid var(--line-soft);background:linear-gradient(180deg,#1b1a1d,#0f0f12);color:var(--muted);cursor:pointer;font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;transition:border-color .15s,transform .15s}
+.slot img{width:min(64px,100%);aspect-ratio:1;object-fit:contain;opacity:.75;transition:opacity .15s}
+.slot:hover{border-color:var(--line)}
+.slot:hover img{opacity:1}
+.slot[aria-pressed=true]{border-color:var(--gold);color:var(--gold-lt);background:radial-gradient(circle at 50% 35%,rgba(228,190,92,.18),transparent 70%),linear-gradient(180deg,#221f1a,#0f0f12);box-shadow:0 0 22px rgba(228,190,92,.15)}
+.slot[aria-pressed=true] img{opacity:1;filter:sepia(.5) saturate(1.6) brightness(1.08)}
+.slot:focus-visible,.opt:focus-visible{outline:2px solid var(--gold-lt);outline-offset:2px}
+.starbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.opt{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);cursor:pointer;font:800 18px/1 var(--display);letter-spacing:.04em}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-pressed=true]{color:var(--on-gold);border-color:var(--gold);background:linear-gradient(180deg,var(--gold-lt),var(--gold) 60%,#c9993c)}
+
+/* piece */
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.big{width:92px;height:92px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--edge);background:radial-gradient(circle at 50% 40%,rgba(228,190,92,.2),#0e0d0f 72%)}
+.big img{width:72px;height:72px;filter:sepia(.5) saturate(1.6) brightness(1.08)}
+.head h2{margin:0;font:900 clamp(34px,6vw,50px)/.95 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.head .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+.count{display:flex;gap:18px;text-align:center}
+.count b{display:block;font:900 32px/1 var(--display)}
+.count span{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.head{grid-template-columns:auto minmax(0,1fr)}.count{grid-column:1/-1;justify-content:flex-start}}
+.sec{margin-top:22px}
+.sech{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.sech h3{margin:0;font:900 24px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
+.sech span{font-size:12.5px;color:var(--faint)}
+
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+col.c0{width:38%}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td .v{font-weight:700}
+td .s{display:block;font-size:11.5px;color:var(--faint)}
+.on{background:rgba(228,190,92,.08)}
+.up{display:block;margin-top:3px;font:700 11px/1 var(--body);color:var(--gold);letter-spacing:.01em}
+.up.same{color:var(--faint);font-weight:600}
+.upk{color:var(--gold);font-weight:700}
+col.gap{width:12px}col.rl{width:84px}
+.gapc{border-bottom:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+.railc{text-align:center!important;background:linear-gradient(90deg,rgba(228,190,92,.13),rgba(228,190,92,.07))!important;border-left:1px solid var(--edge);border-right:1px solid var(--edge);border-bottom-color:rgba(228,190,92,.14)!important;box-shadow:none!important;color:var(--gold)}
+.railc b{font:800 15px/1 var(--body);color:var(--gold)}
+.railc .same{font-size:12px;color:var(--faint)}
+thead th.railc{border-top:1px solid var(--edge);vertical-align:bottom;padding:8px 4px}
+tbody tr:last-child td.railc{border-bottom:1px solid var(--edge)!important}
+.rh{display:flex;align-items:center;justify-content:center;gap:5px;font:800 15px/1 var(--display);letter-spacing:.06em;color:var(--gold-lt)}
+.rh svg{width:16px;height:16px;padding:3px;border-radius:50%;fill:var(--on-gold);background:linear-gradient(180deg,var(--gold-lt),var(--gold))}
+.rs{display:block;margin-top:4px;font:600 11px/1 var(--body);color:var(--muted);letter-spacing:0;text-transform:none}
+.up{display:none}.mgain{display:none}
+@media(max-width:960px){col.c0{width:30%}col.rl{width:68px}col.gap{width:8px}th,td{padding:10px 4px}td .s{font-size:10.5px;letter-spacing:-.02em}.railc b{font-size:13.5px}}
+@media(max-width:600px){col.gap,col.rl{width:0}.gapc,.railc{display:none}.up{display:block}.mgain{display:inline}}
+tr.lim td{font-size:12px;color:var(--muted);font-weight:600;padding-top:7px;padding-bottom:7px;white-space:normal}
+tr.lim td:first-child{font:700 13px/1.15 var(--body);color:var(--faint);text-transform:none;letter-spacing:0}
+tr.lim td.on{color:var(--gold-lt)}
+thead th.on{color:var(--gold)}
+td.on .v{color:var(--gold-lt)}
+td.on .s{color:#b59a5a}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:800 17px/1.05 var(--display);text-transform:uppercase;letter-spacing:.04em}
+td:first-child{white-space:normal}
+.ic{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--ink);border:1px solid var(--line-soft)}
+.ic img{width:20px;height:20px}
+.ic.blank::after{content:"";width:10px;height:2px;background:var(--faint)}
+tr.ex td:first-child,.srow.ex{box-shadow:inset 3px 0 0 var(--gold)}
+tr.ex td{background:rgba(228,190,92,.06)}
+tr.ex td.on{background:rgba(228,190,92,.13)}
+.badge{display:inline-block;margin-left:2px;font:700 10.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--on-gold);background:linear-gradient(180deg,var(--gold-lt),var(--gold));border-radius:999px;padding:4px 8px;vertical-align:middle}
+.badge.soft{color:var(--gold-lt);background:rgba(228,190,92,.12);border:1px solid var(--edge)}
+.also{display:flex;align-items:center;gap:3px;justify-content:flex-start;flex-wrap:wrap}
+.also img{width:22px;height:22px;opacity:.6}
+.also em{font-style:normal;font-size:11.5px;color:var(--faint);margin-right:3px}
+
+.subs{display:grid}
+.srow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,10.5em);gap:14px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line-soft)}
+.srow:last-child{border-bottom:0}
+.srow.ex{background:rgba(228,190,92,.06)}
+.srow .nmw{display:flex;flex-direction:column;gap:5px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tiers span{text-align:center;padding:8px 2px;border-radius:5px;font:700 14px/1 var(--body);font-variant-numeric:tabular-nums}
+.thead{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,10.5em);gap:14px;padding:0 8px 6px;border-bottom:1px solid var(--line-soft);font:800 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.thead div:nth-child(2){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center}
+@media(max-width:640px){.srow,.thead{grid-template-columns:minmax(0,1fr) auto}.tiers{grid-column:1/-1;grid-row:2}.thead div:nth-child(2){display:none}}
+.bD{background:#3a3a40;color:#c9c9cf}.bC{background:linear-gradient(180deg,#c4c4ca,#8e8e96);color:#121214}
+.bB{background:linear-gradient(180deg,#fff,#d6d6db);color:#121214}
+.never{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.never span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--faint);border:1px dashed var(--line);border-radius:999px;padding:5px 10px 5px 6px;text-decoration:line-through;text-decoration-color:rgba(154,154,163,.5)}
+.never img{width:16px;height:16px;opacity:.5}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:2px 0 10px}
+.lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h3{margin:0 0 8px;font:900 22px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
+.info p+p{margin-top:8px}
+.gt{width:100%;font-size:13px;margin-top:10px;table-layout:auto}
+.gt td,.gt th{padding:7px 4px;text-align:center;white-space:nowrap}
+.gt thead th{font:800 13px/1 var(--display);letter-spacing:.05em}
+.gt td.g{font-size:18px;width:2.4em}
+.gt td:first-child,.gt th:first-child{text-align:left}
+.g{font:900 17px/1 var(--display)}
+.gD{color:#77777f}.gC{color:#b9b9c1}.gB{color:#fff}.gA{color:var(--gold-lt)}.gS{color:var(--gold)}
+
+footer{border-top:1px solid var(--line-soft);padding-top:16px;color:var(--faint);font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+footer b{color:var(--muted)}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:8px 3px}th:first-child,td:first-child{padding-left:6px}col.c0{width:26%}td .s{display:none}td .v{font-size:11.5px;letter-spacing:-.03em}th,td{padding:8px 2px}td:first-child{padding-right:4px}.sn .ic{display:none}.sn{font-size:14.5px;gap:4px 7px}.sn .ic{width:24px;height:24px}.also,.alsow,.lowtxt{display:none!important}.badge{font-size:9.5px;padding:3px 6px}thead th{font-size:13px}td .s{font-size:10.5px}.brand{flex-direction:column;align-items:flex-start}.links{justify-content:flex-start}}
+
+/* rate a piece */
+.rater summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.rater summary::-webkit-details-marker{display:none}
+.rt{font:900 clamp(26px,4vw,34px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center}
+.chev::after{content:"";width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.rater[open] .chev::after{transform:translateY(2px) rotate(-135deg)}
+.rater summary:focus-visible{outline:2px solid var(--gold-lt);outline-offset:4px;border-radius:6px}
+@media(max-width:640px){.rater summary{grid-template-columns:minmax(0,1fr) auto}.rater summary .small{grid-column:1/-1;grid-row:2}}
+#raterBody{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft);display:grid;gap:18px}
+.rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rgrid label{display:flex;flex-direction:column;gap:5px;font:800 13px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid .wide{grid-column:1/-1}}
+#raterBody select,#raterBody input{width:100%;min-height:42px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:#0e0e11;color:var(--text);font:600 14px var(--body);text-transform:none;letter-spacing:0}
+#raterBody select:focus,#raterBody input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(228,190,92,.15)}
+.lbl em{font:600 12px var(--body);color:var(--faint);text-transform:none;letter-spacing:0}
+.rhead,.rrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1.5fr);gap:8px;align-items:center}
+.rhead{font:800 12px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:0 2px 6px}
+.rrow{padding:6px 0;border-top:1px solid var(--line-soft)}
+.rout{display:flex;align-items:center;gap:10px;min-height:42px}
+.gchip{flex:none;width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font:900 20px/1 var(--display);background:#1d1d22;border:1px solid var(--line);color:var(--muted)}
+.gchip.gD{color:#8a8a92}.gchip.gC{color:#c9c9cf}.gchip.gB{color:#fff;border-color:#8a8a92}
+.gchip.gA{color:var(--gold-lt);border-color:var(--edge)}.gchip.gS{color:var(--on-gold);background:linear-gradient(180deg,var(--gold-lt),var(--gold));border-color:var(--gold);box-shadow:0 0 14px rgba(228,190,92,.35)}
+.gchip.two{width:auto;padding:0 7px;font-size:16px}
+.rinfo{font-size:13px;color:var(--muted);line-height:1.35}.rinfo b{color:var(--text)}
+.warn{color:#e8b36a;font-style:normal}
+@media(max-width:640px){.rhead{display:none}.rrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 0}.rrow select[data-f=k]{grid-column:1/-1}.rout{grid-column:1/-1}}
+.rsum{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;padding:16px;border:1px solid var(--edge);border-radius:8px;background:linear-gradient(180deg,rgba(228,190,92,.08),rgba(228,190,92,.02))}
+@media(max-width:640px){.rsum{grid-template-columns:minmax(0,1fr)}}
+.rscore{display:flex;flex-direction:column;gap:4px}
+.rscore .lbl,.rfacts .lbl{margin:0}
+.rscore b{font:900 64px/.95 var(--display);filter:drop-shadow(0 0 14px rgba(228,190,92,.25))}
+.rfacts{display:grid;gap:12px;align-content:start}
+.rfacts p{font-size:14px;color:var(--muted);margin-top:4px}.rfacts b{color:var(--text)}
+.rsum .warn{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <div class="brand">
+  <a class="word goldt" href="https://tyrauku.github.io/">Tyrauku</a>
+  <div class="links">
+   <a class="pill" href="https://tyrauku.github.io/">All tools</a>
+   <a class="pill" href="https://www.youtube.com/@TyraukuGaming"><svg viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#ff0033"/><path d="M10.5 5.2v7.6l6.4-3.8z" fill="#fff"/></svg>YouTube</a>
+   <a class="pill" href="https://discord.gg/bfXwxhRD4A"><svg viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#5865f2"/><circle cx="10" cy="9.5" r="1.8" fill="#fff"/><circle cx="16" cy="9.5" r="1.8" fill="#fff"/></svg>Discord</a>
+  </div>
+ </div>
+
+ <header class="hero">
+  <h1><span class="l1 silvert">Gear</span><span class="l2 goldt">Roll Ranges</span></h1>
+  <div class="rule"><i></i></div>
+  <p>Pick a piece to see every main stat and substat it can have, and how much bigger each one gets from 1★ to 6★.</p>
+ </header>
+
+ <section class="picker" aria-label="Choose a piece">
+  <div class="group"><span class="lbl">Relics</span><div class="slots" id="relics"></div></div>
+  <div class="group"><span class="lbl">Accessories</span><div class="slots acc" id="accs"></div></div>
+  <div class="starbar" id="stars" role="group" aria-label="Highlight a star"></div>
+ </section>
+
+ <section class="panel" id="piece" aria-live="polite"></section>
+
+ <details class="panel rater" id="rater">
+  <summary><span class="rt"><span class="silvert">Rate a</span> <span class="goldt">piece</span></span><span class="small muted">Enter a piece from your bag: get each substat's rolls and grade, and a roll score for the whole piece.</span><span class="chev" aria-hidden="true"></span></summary>
+  <div id="raterBody"></div>
+ </details>
+
+ <section class="info">
+  <div class="panel">
+   <h3 class="silvert">How rolls work</h3>
+   <p class="small">Stars set the size of every number. Each substat roll is exactly 70, 80, 90 or 100% of that star's best roll. Rarity never changes the numbers: it only sets how many substats a piece starts with (Common 0, Uncommon 1, Rare 2, Epic 3, Legendary 4).</p>
+   <p class="small">At levels 5, 10, 15 and 20 the piece adds a new random substat until it has 4, then gives one more roll to a random substat. By level 20 one substat can hold at most 1 roll on a Common, 2 on an Uncommon, 3 on a Rare, 4 on an Epic and 5 on a Legendary.</p>
+   <p class="small">Not every rarity drops at every star: 1★ and 2★ pieces are only Common or Uncommon (so 2 rolls at most), 3★ goes up to Epic, 4★ and 5★ up to Legendary, and 6★ starts at Rare. The substat table shows this per star (C Common, U Uncommon, R Rare, E Epic, L Legendary).</p>
+  </div>
+  <div class="panel">
+   <h3 class="silvert">Grades</h3>
+   <p class="small">The grade is the total of a substat's rolls, as a % of one max roll. More rolls need a higher total for the same letter.</p>
+   <table class="gt"><thead><tr><th>Grade</th><th>1 roll</th><th>2 rolls</th><th>3 rolls</th></tr></thead>
+    <tbody><tr><td class="g gD">D</td><td>70–80%</td><td>140–150%</td><td>—</td></tr>
+    <tr><td class="g gC">C</td><td>90%</td><td>160–170%</td><td>up to ~272%</td></tr>
+    <tr><td class="g gB">B</td><td>100%</td><td>180%</td><td>~274–278%</td></tr>
+    <tr><td class="g gA">A</td><td>—</td><td>190–200%</td><td>~281–322%</td></tr>
+    <tr><td class="g gS">S</td><td>—</td><td>—</td><td>~329%+</td></tr></tbody></table>
+   <p class="small muted" style="margin-top:8px">Only a few pieces had 4 or more rolls on one substat, too few to set cut-offs.</p>
+  </div>
+  <div class="panel">
+   <h3 class="silvert">Highlights</h3>
+   <p class="small"><span class="badge">Only here</span> no other piece can have this stat in that spot.</p>
+   <p class="small"><span class="badge soft">Only relic</span> <span class="badge soft">Only accessory</span> the one piece of its kind that can have it.</p>
+   <p class="small">The small icons show the other pieces that can roll the same stat. A piece never rolls a substat that matches its own main stat.</p>
+  </div>
+ </section>
+
+ <footer>
+  <span><b>Where the numbers come from:</b> 6,873 unique relics and accessories from two accounts' LAMB box snapshots (invokers.com), December 2026. Values, roll steps and substat pools are the game's own; grades for 3+ rolls rest on few pieces.</span>
+  <span>* 1★ substat values are inferred from a handful of pieces. A dash means no piece in the data had that stat at that star.</span>
+  <span>Made by <b>Tyrauku</b> · not affiliated with HitZone Games.</span>
+ </footer>
+</div>
+
+<script>
+{
+const S=[1,2,3,4,5,6];
+const pc=[.8,1.2,1.5,1.9,2.7,3.6], pL=[1.1,1.8,2.7,3.6,4.5,6], pS=[.3,.4,.5,.6,.9,1.2];
+const sp=[4,6,9,12,15,20], spS=[1,1,1,2,3,4], spSub=[3,3,3,6,9,11];
+// key: label, percent?, main L0 by star, main step by star, substat max roll by star, stat icon
+const ST={
+ atkp:['ATK%',1,pL,pS,pc,'attack'], defp:['DEF%',1,pL,pS,pc,'defense'], hpp:['HP%',1,pL,pS,pc,'health'],
+ cr:['Crit Rate',1,[null,1.8,2.7,3.6,4.5,6],pS,[1,1.4,1.8,2.2,3.2,4.3],'criticalRate'],
+ cd:['Crit DMG',1,[null,3.2,3.8,4.8,6,8],[null,.5,.7,.8,1.2,1.6],[1.2,1.6,2.1,2.6,3.8,5],'criticalDamage'],
+ atk:['ATK',0,[20,22,26,30,48,70],[2,3,4,5,7,9],[7,9,12,15,21,29],'attack'],
+ def:['DEF',0,[20,22,26,30,48,70],[2,3,4,5,7,9],[7,9,12,15,21,29],'defense'],
+ hp:['HP',0,[200,220,260,300,480,700],[20,30,40,50,70,90],[70,90,120,150,210,290],'health'],
+ acc:['ACC',0,[null,12,18,24,30,40],[null,2,2,4,6,8],[5,6,7,12,17,23],'accuracy'],
+ res:['RES',0,[null,12,18,24,30,40],[null,2,2,4,6,8],[5,6,7,12,17,23],'resistance'],
+ combo:['Combo SPD',0,sp,spS,spSub,'comboSpeed'], sspd:['Skill SPD',0,sp,spS,spSub,'skillSpeed'],
+ srec:['Skill RECOV',0,sp,spS,spSub,'skillRecovery'],
+ mana:['Mana Gen',0,[null,6,9,12,15,20],spS,spSub,'manaGeneration'], inst:['Instinct',0,[null,6,9,12,15,20],spS,spSub,'instinct'],
+ move:['Move SPD',0,[null,6,9,12,15,20],spS,null,null]
+};
+const ALLSUB=['atkp','defp','hpp','cr','cd','atk','def','hp','acc','res','combo','sspd','srec','mana','inst'];
+const P3=['atkp','defp','hpp'], SP4=['combo','sspd','srec','mana'];
+const TOP=[...P3,'cr','cd','acc','res',...SP4];                         // Weapon, Shield, Helmet
+const MID=['atk','def','hp',...P3,'acc','res',...SP4,'inst'];             // Pauldrons..Boots
+const JEW=[...P3,'cr','cd',...SP4,'inst'];                                // Amulet, Earrings
+const TF=[...P3,'acc','res','combo','sspd','srec','inst'];                // Talisman, Flasks
+// slot: name, group, icon file, main stats, substat pool (seen in 6,873 pieces)
+const SLOTS=[
+ ['Weapon','relic','weapon',['atk'],TOP],['Shield','relic','shield',['def'],TOP],['Helmet','relic','helmet',['hp'],TOP],
+ ['Pauldrons','relic','pauldrons',P3,MID],['Gauntlets','relic','gauntlets',[...P3,'cr','cd',...SP4],MID],
+ ['Chestplate','relic','chestplate',[...P3,'acc','res',...SP4],MID],['Belt','relic','belt',[...P3,...SP4,'inst'],MID],
+ ['Boots','relic','boots',[...P3,'move',...SP4],MID],
+ ['Amulet','acc','amulet',['atk','def'],JEW],['Earrings','acc','earrings',['hp'],JEW],
+ ['Banner','acc','banner',[...P3,'cr','cd'],['acc','res',...SP4,'inst']],
+ ['Talisman','acc','talisman',SP4,TF],['Flasks','acc','flask',['acc','res','inst'],TF]
+];
+const GN={relic:'relic',acc:'accessory'};
+// rarities that drop at each star (both accounts' data agree) and the most rolls one substat can reach by level 20
+const RAR=['C–U','C–U','C–E','C–L','C–L','R–L'], MAXR=[2,2,4,5,5,5];
+const slotKey=n=>n.toLowerCase();
+let st={slot:'Weapon',star:5};
+try{Object.assign(st,JSON.parse(localStorage.getItem('gearRollsV2')||'{}'))}catch(e){}
+const fromHash=()=>{const h=location.hash.slice(1).toLowerCase();const f=SLOTS.find(s=>slotKey(s[0])===h);if(f)st.slot=f[0]};
+fromHash();
+const save=()=>{try{localStorage.setItem('gearRollsV2',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const trim=n=>(+n.toFixed(2)).toString();
+const fmt=(v,p)=>v==null?'—':p?trim(v)+'%':Math.round(v).toLocaleString();
+const sIcon=k=>ST[k][5]?`<span class="ic"><img src="icons/${ST[k][5]}.webp" alt=""></span>`:`<span class="ic blank"></span>`;
+const up=(v,prev)=>prev==null?'':v===prev?'<span class="up same">same</span>':`<span class="up">▲${Math.round((v/prev-1)*100)}%</span>`;
+const tier=(k,i,t)=>{const m=ST[k][4][i];return m==null?null:ST[k][1]?m*t:Math.round(m*t-1e-6)}; // flat rolls on a half round down (4★ ATK: 10/12/13/15)
+const mainAt=(k,i,L)=>ST[k][2][i]==null?null:ST[k][2][i]+ST[k][3][i]*L;
+
+function rarity(k,slot,col){ // col 3 = mains, 4 = subs
+ const others=SLOTS.filter(s=>s!==slot&&s[col].includes(k));
+ const same=others.filter(s=>s[1]===slot[1]);
+ const badge=!others.length?`<span class="badge">Only here</span>`:!same.length?`<span class="badge soft">Only ${GN[slot[1]]}</span>`:'';
+ const also=others.length?`<div class="also"><em>Also</em>${others.map(s=>`<img src="slots/${s[2]}.webp" alt="${s[0]}" title="${s[0]}">`).join('')}</div>`:'';
+ return {ex:!same.length,badge,also};
+}
+function renderPicker(){
+ const tile=s=>`<button type="button" class="slot" data-slot="${s[0]}" aria-pressed="${s[0]===st.slot}"><img src="slots/${s[2]}.webp" alt="">${s[0]}</button>`;
+ $('relics').innerHTML=SLOTS.filter(s=>s[1]==='relic').map(tile).join('');
+ $('accs').innerHTML=SLOTS.filter(s=>s[1]==='acc').map(tile).join('');
+ $('stars').innerHTML=S.map(s=>`<button type="button" class="opt" data-star="${s}" aria-pressed="${s===st.star}">${s}★</button>`).join('');
+}
+function renderPiece(){
+ const slot=SLOTS.find(s=>s[0]===st.slot), i=st.star-1;
+ const mains=slot[3], pool=slot[4], never=ALLSUB.filter(k=>!pool.includes(k));
+ const mainRows=mains.map(k=>{const r=rarity(k,slot,3),p=ST[k][1];
+  return `<tr class="${r.ex?'ex':''}"><td><div class="sn">${sIcon(k)}${ST[k][0]} ${r.badge}</div>${r.also?`<div style="margin:6px 0 0 38px" class="alsow">${r.also}</div>`:''}</td>`+
+   S.map((s,j)=>{const a=mainAt(k,j,0),z=mainAt(k,j,20);return `<td class="${s===st.star?'on':''}">${z==null?'—':`<span class="v">${fmt(z,p)}</span>${s===st.star?up(z,j?mainAt(k,j-1,20):null):''}`}</td>`}).join('')+rail(mainAt(k,st.star-1,20),st.star>1?mainAt(k,st.star-2,20):null)+`</tr>`}).join('');
+ const subRows=pool.map(k=>{const r=rarity(k,slot,4),p=ST[k][1];
+  return `<tr class="${r.ex?'ex':''}"><td><div class="sn">${sIcon(k)}${ST[k][0]} ${r.badge}</div>${r.also?`<div style="margin:6px 0 0 38px" class="alsow">${r.also}</div>`:''}</td>`+
+   S.map((s,j)=>{const m=ST[k][4][j];return `<td class="${s===st.star?'on':''}">${m==null?'—':`<span class="v">${fmt(m,p)}${j===0?'*':''}</span>${s===st.star?up(m,j?ST[k][4][j-1]:null):''}<span class="s">low ${fmt(tier(k,j,.7),p)}</span>`}</td>`}).join('')+rail(ST[k][4][st.star-1],st.star>1?ST[k][4][st.star-2]:null)+`</tr>`}).join('');
+ $('piece').innerHTML=`
+  <div class="head"><div class="big"><img src="slots/${slot[2]}.webp" alt=""></div>
+   <div><h2 class="goldt">${slot[0]}</h2><div class="sub">${slot[1]==='relic'?'Relic':'Accessory'} · every star side by side · ${st.star}★ highlighted</div></div>
+   <div class="count"><div><b class="silvert">${mains.length}</b><span>main stat${mains.length>1?'s':''}</span></div><div><b class="silvert">${pool.length}</b><span>possible substats</span></div></div></div>
+  <div class="sec"><div class="sech"><h3 class="silvert">Main stat</h3><span>Value at level 20<span class="mgain"> · <b class="upk">▲</b> gain over the star before</span></span></div>
+   <div class="scroll"><table><colgroup><col class="c0">${S.map(()=>'<col>').join('')}<col class="gap"><col class="rl"></colgroup><thead><tr><th>Main stat</th>${S.map(s=>`<th class="${s===st.star?'on':''}">${s}★</th>`).join('')}${railHead()}</tr></thead><tbody>${mainRows}</tbody></table></div></div>
+  <div class="sec"><div class="sech"><h3 class="silvert">Substats</h3><span>Best single roll<span class="lowtxt">, with the lowest under it</span>. Each roll is 70, 80, 90 or 100% of the best.</span></div>
+   <div class="scroll"><table><colgroup><col class="c0">${S.map(()=>'<col>').join('')}<col class="gap"><col class="rl"></colgroup><thead><tr><th>Substat</th>${S.map(s=>`<th class="${s===st.star?'on':''}">${s}★</th>`).join('')}${railHead()}</tr><tr class="lim"><td>Rarities</td>${S.map((s,j)=>`<td class="${s===st.star?'on':''}">${RAR[j]}</td>`).join('')}<td class="gapc"></td><td class="railc"></td></tr><tr class="lim"><td>Most rolls on one substat</td>${S.map((s,j)=>`<td class="${s===st.star?'on':''}">${MAXR[j]}</td>`).join('')}<td class="gapc"></td><td class="railc"></td></tr></thead><tbody>${subRows}</tbody></table></div>
+   ${never.length?`<div class="never"><span class="small muted" style="border:0;text-decoration:none;padding-left:0">Never rolls on ${slot[0]}:</span>${never.map(k=>`<span>${ST[k][5]?`<img src="icons/${ST[k][5]}.webp" alt="">`:''}${ST[k][0]}</span>`).join('')}</div>`:''}
+   <p class="small muted" style="margin-top:10px">A ${slot[0].toLowerCase()} never rolls a substat that matches its own main stat.</p></div>`;
+}
+const ARW='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L17 12 H12.5 V17 H7.5 V12 H3 Z"/></svg>';
+function railHead(){const s=st.star;return `<th class="gapc"></th><th class="railc"><span class="rh">${ARW}Gain</span><span class="rs">${s>1?`${s}★ vs ${s-1}★`:'pick 2★+'}</span></th>`}
+function rail(v,prev){let t='';
+ if(st.star>1){t=v==null?'—':prev==null?'new':v===prev?'<span class="same">same</span>':`<b>▲${Math.round((v/prev-1)*100)}%</b>`}
+ return `<td class="gapc"></td><td class="railc">${t}</td>`}
+// ---------- Rate a piece ----------
+const RARS=['Common','Uncommon','Rare','Epic','Legendary'];
+const RSTART={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
+const RBY=[[0,1],[0,1],[0,3],[0,4],[0,4],[2,4]]; // rarity index range per star
+const GB={1:[[70,80,'D'],[90,90,'C'],[100,100,'B']],2:[[140,150,'D'],[160,170,'C'],[180,180,'B'],[190,200,'A']],3:[[210,272,'C'],[273,279,'B'],[280,325,'A'],[326,400,'S']]};
+let rs={slot:null,star:null,rar:'Rare',lvl:20,main:null,subs:[{},{},{},{}]};
+try{Object.assign(rs,JSON.parse(localStorage.getItem('gearRater')||'{}'))}catch(e){}
+const rsave=()=>{try{localStorage.setItem('gearRater',JSON.stringify(rs))}catch(e){}};
+function rFix(){
+ if(!rs.slot)rs.slot=st.slot; if(!rs.star)rs.star=st.star;
+ const sl=SLOTS.find(s=>s[0]===rs.slot), [a,b]=RBY[rs.star-1];
+ if(RARS.indexOf(rs.rar)<a||RARS.indexOf(rs.rar)>b)rs.rar=RARS[Math.min(Math.max(RARS.indexOf(rs.rar),a),b)];
+ if(!sl[3].includes(rs.main)||ST[rs.main][2][rs.star-1]==null)rs.main=sl[3].find(k=>ST[k][2][rs.star-1]!=null);
+ const pool=sl[4].filter(k=>k!==rs.main&&ST[k][4][rs.star-1]!=null);
+ rs.subs=rs.subs.map(x=>pool.includes(x.k)?x:{});
+ return {sl,pool,n:Math.min(4,RSTART[rs.rar]+Math.floor(rs.lvl/5))};
+}
+function gradeOf(n,pct){const B=GB[n];if(!B)return null;let best=null,d=1e9;for(const [lo,hi,g] of B){const x=pct<lo?lo-pct:pct>hi?pct-hi:0;if(x<d){d=x;best=g}}return best}
+function judge(k,v,u){ // -> {n,pct,avg,g,over}
+ const m=ST[k][4][rs.star-1], maxR=RSTART[rs.rar]+1, flat=!ST[k][1], tol=flat?.5:.0001;
+ let n=u!=null&&u!==''?(+u+1):Math.max(1,Math.ceil(v/m-(flat?.5/m:1e-6)));
+ let over=false; if(n>maxR){n=maxR;over=true}
+ if(u==null||u===''){if(v>n*m+tol*n)over=true}
+ const pct=v/m*100; let g=null;
+ if(GB[n]){ // every mix of 70/80/90/100% rolls that shows this value in game -> its grades
+  const set=new Set(),T=[.7,.8,.9,1];
+  const walk=(left,from,sum)=>{if(!left){const shown=flat?Math.round(m*sum-1e-6):Math.round(m*sum*100)/100;if(flat?shown===v:Math.abs(shown-v)<.006)set.add(gradeOf(n,sum*100));return}for(let q=from;q<4;q++)walk(left-1,q,sum+T[q])};
+  walk(n,0,0); g=set.size?['D','C','B','A','S'].filter(x=>set.has(x)).join('/'):gradeOf(n,pct);
+ }
+ return {n,pct,avg:pct/n,g,over};
+}
+function opt(v,l,sel){return `<option value="${v}"${sel?' selected':''}>${l}</option>`}
+function renderRater(){
+ const {sl,pool,n}=rFix(), i=rs.star-1;
+ const subRows=Array.from({length:n},(_,r)=>{const x=rs.subs[r]||{};
+  return `<div class="rrow" data-r="${r}"><select data-f="k" aria-label="Substat ${r+1}">${opt('','Substat…',!x.k)}${pool.map(k=>opt(k,ST[k][0],x.k===k)).join('')}</select>
+   <input data-f="v" type="number" inputmode="decimal" step="any" min="0" placeholder="${x.k?(ST[x.k][1]?'e.g. '+trim(ST[x.k][4][i]):'e.g. '+ST[x.k][4][i]):'Value'}" value="${x.v??''}" aria-label="Value ${r+1}">
+   <select data-f="u" aria-label="Upgrades on substat ${r+1}">${opt('','Auto',x.u==null||x.u==='')}${[0,1,2,3,4].map(u=>opt(u,u?'+'+u+' upgr.':'No upgr.',x.u!==''&&x.u!=null&&+x.u===u)).join('')}</select>
+   <div class="rout" id="ro${r}"></div></div>`}).join('');
+ $('raterBody').innerHTML=`
+  <div class="rgrid">
+   <label>Slot<select data-g="slot">${SLOTS.map(s=>opt(s[0],s[0],s[0]===rs.slot)).join('')}</select></label>
+   <label>Stars<select data-g="star">${S.map(s=>opt(s,s+'★',s===rs.star)).join('')}</select></label>
+   <label>Rarity<select data-g="rar">${RARS.slice(RBY[i][0],RBY[i][1]+1).map(r=>opt(r,r,r===rs.rar)).join('')}</select></label>
+   <label>Level<select data-g="lvl">${Array.from({length:21},(_,l)=>opt(l,l,l===rs.lvl)).join('')}</select></label>
+   <label class="wide">Main stat<select data-g="main">${sl[3].filter(k=>ST[k][2][i]!=null).map(k=>opt(k,ST[k][0],k===rs.main)).join('')}</select></label>
+  </div>
+  <div class="rsubs"><span class="lbl">Substats <em>(a ${rs.rar} at level ${rs.lvl} has ${n})</em></span>${n?`<div class="rhead"><span>Substat</span><span>Value shown in game</span><span>Upgrades</span><span>Result</span></div>`+subRows:'<p class="small muted">No substats yet: a Common gets its first one at level 5.</p>'}</div>
+  <div class="rsum" id="rsum"></div>`;
+ renderResult();
+}
+function renderResult(){
+ const {n}=rFix(), i=rs.star-1; let tot=0,rolls=0,used=0,warn=[];
+ for(let r=0;r<n;r++){const x=rs.subs[r]||{},el=$('ro'+r);if(!el)continue;
+  if(!x.k||x.v===''||x.v==null||isNaN(+x.v)||+x.v<=0){el.innerHTML='<span class="muted small">—</span>';continue}
+  const j=judge(x.k,+x.v,x.u); used++; tot+=j.pct; rolls+=j.n;
+  el.innerHTML=`<span class="gchip ${j.g?'g'+j.g.slice(-1):''}${j.g&&j.g.length>1?' two':''}" title="${j.g&&j.g.length>1?'Small flat stats round in game, so this value fits either grade':''}">${j.g||'?'}</span><span class="rinfo"><b>${j.n} roll${j.n>1?'s':''}</b> · avg ${Math.round(j.avg)}%${j.over?' <em class="warn">above the usual max</em>':''}</span>`;}
+ const ev=Math.floor(rs.lvl/5), extra=Math.max(0,RSTART[rs.rar]+ev-4), left=4-ev;
+ const upSeen=rs.subs.slice(0,n).reduce((a,x)=>{if(!x.k||!x.v)return a;return a+judge(x.k,+x.v,x.u).n-1},0);
+ if(used===n&&n&&upSeen!==extra)warn.push(`The values add up to ${upSeen} upgrade${upSeen===1?'':'s'}, but a ${rs.rar} at level ${rs.lvl} has had ${extra}. Set the upgrades by hand if the game shows them.`);
+ const mk=rs.main,p=ST[mk][1];
+ const now=mainAt(mk,i,rs.lvl), max=mainAt(mk,i,20);
+ const avg=rolls?tot/rolls:null, score=avg==null?null:Math.max(0,Math.min(100,Math.round((avg-70)/30*100)));
+ const leftTxt=left<=0?'Fully upgraded.':`${left} upgrade${left>1?'s':''} left (levels ${[5,10,15,20].filter(L=>L>rs.lvl).join(', ')}): `+(()=>{const newS=Math.max(0,Math.min(left,4-Math.min(4,RSTART[rs.rar]+ev)));const more=left-newS;return [newS?`${newS} new substat${newS>1?'s':''}`:'',more?`${more} extra roll${more>1?'s':''}`:''].filter(Boolean).join(' and ')+'.'})();
+ $('rsum').innerHTML=`
+  <div class="rscore"><span class="lbl">Roll score</span><b class="goldt">${score==null?'—':score}</b><span class="small muted">${avg==null?'Enter substat values to rate the piece.':`average roll ${Math.round(avg)}% of max · 0 = every roll at 70%, 100 = every roll at max`}</span></div>
+  <div class="rfacts"><div><span class="lbl">Main stat</span><p><b>${ST[mk][0]} ${fmt(now,p)}</b>${rs.lvl<20?` now, <b>${fmt(max,p)}</b> at level 20`:' (max level)'}</p></div>
+   <div><span class="lbl">Still to come</span><p>${leftTxt}</p></div></div>
+  ${warn.map(w=>`<p class="small warn">${w}</p>`).join('')}`;
+ rsave();
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#raterBody'))return;
+ if(t.dataset.g){const g=t.dataset.g;rs[g]=g==='star'||g==='lvl'?+t.value:t.value;renderRater();return}
+ const row=t.closest('.rrow');if(!row)return;const r=+row.dataset.r;rs.subs[r]=rs.subs[r]||{};
+ if(t.dataset.f==='k'){rs.subs[r]={k:t.value};renderRater();return}
+ if(t.dataset.f==='u'){rs.subs[r].u=t.value;renderResult()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.f==='v'){const r=+t.closest('.rrow').dataset.r;rs.subs[r]=rs.subs[r]||{};rs.subs[r].v=t.value;renderResult()}});
+
+function all(){renderPicker();renderPiece();save()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.slot){st.slot=b.dataset.slot;try{history.replaceState(null,'','#'+slotKey(st.slot))}catch(err){location.hash=slotKey(st.slot)}}
+ else if(b.dataset.star)st.star=+b.dataset.star;
+ else return;
+ all();
+});
+window.addEventListener('hashchange',()=>{fromHash();all()});
+all();
+renderRater();
+}
+</script>
+</body>
+</html>
