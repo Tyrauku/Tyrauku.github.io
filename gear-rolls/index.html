@@ -258,9 +258,9 @@ footer b{color:var(--muted)}
     <tbody><tr><td class="g gD">D</td><td>70–80</td><td>140–150</td><td>—</td><td>—</td></tr>
     <tr><td class="g gC">C</td><td>90</td><td>160–170</td><td>210–240</td><td>≤300</td></tr>
     <tr><td class="g gB">B</td><td>100</td><td>180</td><td>250</td><td>310–320</td></tr>
-    <tr><td class="g gA">A</td><td>—</td><td>190–200</td><td>260–290</td><td>330–360</td></tr>
+    <tr><td class="g gA">A</td><td>—</td><td>190–200</td><td>260–290</td><td>330–370</td></tr>
     <tr><td class="g gS">S</td><td>—</td><td>—</td><td>300</td><td>380–400</td></tr></tbody></table>
-   <p class="small muted" style="margin-top:8px">Totals are each roll's % added up (3 rolls: 210 = all at 70%, 300 = all perfect). Every substat in 28,976 pieces fits this table. A 4-roll total of 370 hasn't been seen yet, and no substat with 5 rolls has turned up.</p>
+   <p class="small muted" style="margin-top:8px">Totals are each roll's % added up (3 rolls: 210 = all at 70%, 300 = all perfect). Every substat in 28,976 pieces fits this table. A 4-roll total of 280 hasn't been seen yet, and no substat with 5 rolls has turned up.</p>
   </div>
   <div class="panel">
    <h3 class="silvert">Highlights</h3>
@@ -380,7 +380,7 @@ const RSTART={Common:0,Uncommon:1,Rare:2,Epic:3,Legendary:4};
 const RBY=[[0,1],[0,1],[0,3],[0,4],[0,4],[2,4]]; // rarity index range per star
 const GQ={1:{70:'D',80:'D',90:'C',100:'B'},2:{140:'D',150:'D',160:'C',170:'C',180:'B',190:'A',200:'A'},
  3:{210:'C',220:'C',230:'C',240:'C',250:'B',260:'A',270:'A',280:'A',290:'A',300:'S'},
- 4:{280:'C',290:'C',300:'C',310:'B',320:'B',330:'A',340:'A',350:'A',360:'A',370:'A/S',380:'S',390:'S',400:'S'}};
+ 4:{280:'C',290:'C',300:'C',310:'B',320:'B',330:'A',340:'A',350:'A',360:'A',370:'A',380:'S',390:'S',400:'S'}};
 const gradeOf=(n,q)=>GQ[n]?GQ[n][q]||null:null;
 let rs={slot:null,star:null,rar:'Rare',lvl:20,main:null,subs:[{},{},{},{}]};
 try{Object.assign(rs,JSON.parse(localStorage.getItem('gearRater')||'{}'))}catch(e){}
