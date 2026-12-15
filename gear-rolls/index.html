@@ -247,13 +247,13 @@ footer b{color:var(--muted)}
  <section class="info">
   <div class="panel">
    <h3 class="silvert">How rolls work</h3>
-   <p class="small">Stars set the size of every number. Each substat roll is exactly 70, 80, 90 or 100% of that star's best roll. Rarity never changes the numbers: it only sets how many substats a piece starts with (Common 0, Uncommon 1, Rare 2, Epic 3, Legendary 4).</p>
+   <p class="small">Stars set the size of every number. Each substat roll is exactly 70, 80, 90 or 100% of that star's best roll. One exception: when an upgrade lands on a substat that has already been upgraded once, that roll uses a bigger best roll, 1.3× the normal one (rounded to 2 figures). At 6★ Skill RECOV rolls up to 11, but that repeat upgrade rolls up to 14, so three rolls can reach 36, not 33. Later repeats are bigger than normal too, but too few have been seen to pin their size. Rarity never changes the numbers: it only sets how many substats a piece starts with (Common 0, Uncommon 1, Rare 2, Epic 3, Legendary 4).</p>
    <p class="small">At levels 5, 10, 15 and 20 the piece adds a new random substat until it has 4, then gives one more roll to a random substat. By level 20 one substat can hold at most 1 roll on a Common, 2 on an Uncommon, 3 on a Rare, 4 on an Epic and 5 on a Legendary.</p>
    <p class="small">Not every rarity drops at every star: 1★ and 2★ pieces are only Common or Uncommon (so 2 rolls at most), 3★ goes up to Epic, 4★ and 5★ up to Legendary, and 6★ starts at Rare. The substat table shows this per star (C Common, U Uncommon, R Rare, E Epic, L Legendary).</p>
   </div>
   <div class="panel">
    <h3 class="silvert">Grades</h3>
-   <p class="small">The grade is the total of a substat's rolls, as a % of one max roll. More rolls need a higher total for the same letter.</p>
+   <p class="small">The grade is the total of a substat's rolls, as a % of one normal max roll. More rolls need a higher total for the same letter. Three rolls can reach about 330%, because a repeat upgrade rolls up to 1.3× bigger.</p>
    <table class="gt"><thead><tr><th>Grade</th><th>1 roll</th><th>2 rolls</th><th>3 rolls</th></tr></thead>
     <tbody><tr><td class="g gD">D</td><td>70–80%</td><td>140–150%</td><td>—</td></tr>
     <tr><td class="g gC">C</td><td>90%</td><td>160–170%</td><td>up to ~272%</td></tr>
@@ -328,6 +328,10 @@ const fmt=(v,p)=>v==null?'—':p?trim(v)+'%':Math.round(v).toLocaleString();
 const sIcon=k=>ST[k][5]?`<span class="ic"><img src="icons/${ST[k][5]}.webp" alt=""></span>`:`<span class="ic blank"></span>`;
 const up=(v,prev)=>prev==null?'':v===prev?'<span class="up same">same</span>':`<span class="up">▲${Math.round((v/prev-1)*100)}%</span>`;
 const tier=(k,i,t)=>{const m=ST[k][4][i];return m==null?null:ST[k][1]?m*t:Math.round(m*t-1e-6)}; // flat rolls on a half round down (4★ ATK: 10/12/13/15)
+const sig2=x=>{const d=1-Math.floor(Math.log10(Math.abs(x)));return Math.round(x*10**d)/10**d};
+// roll r on one substat: 0 = its first roll, 1 = first upgrade, 2+ = repeat upgrades (max 1.3x, 2 significant figures)
+const rollMax=(m,r)=>r<2?m:sig2(m*1.3);
+const subMax=(k,i,n)=>{const m=ST[k][4][i],f=!ST[k][1];let t=0;for(let r=0;r<n;r++)t+=f?Math.round(rollMax(m,r)-1e-6):rollMax(m,r);return t};
 const mainAt=(k,i,L)=>ST[k][2][i]==null?null:ST[k][2][i]+ST[k][3][i]*L;
 
 function rarity(k,slot,col){ // col 3 = mains, 4 = subs
@@ -358,7 +362,7 @@ function renderPiece(){
    <div class="count"><div><b class="silvert">${mains.length}</b><span>main stat${mains.length>1?'s':''}</span></div><div><b class="silvert">${pool.length}</b><span>possible substats</span></div></div></div>
   <div class="sec"><div class="sech"><h3 class="silvert">Main stat</h3><span>Value at level 20<span class="mgain"> · <b class="upk">▲</b> gain over the star before</span></span></div>
    <div class="scroll"><table><colgroup><col class="c0">${S.map(()=>'<col>').join('')}<col class="gap"><col class="rl"></colgroup><thead><tr><th>Main stat</th>${S.map(s=>`<th class="${s===st.star?'on':''}">${s}★</th>`).join('')}${railHead()}</tr></thead><tbody>${mainRows}</tbody></table></div></div>
-  <div class="sec"><div class="sech"><h3 class="silvert">Substats</h3><span>Best single roll<span class="lowtxt">, with the lowest under it</span>. Each roll is 70, 80, 90 or 100% of the best.</span></div>
+  <div class="sec"><div class="sech"><h3 class="silvert">Substats</h3><span>Best single roll<span class="lowtxt">, with the lowest under it</span>. Each roll is 70, 80, 90 or 100% of the best. A substat's second upgrade rolls up to 1.3× bigger.</span></div>
    <div class="scroll"><table><colgroup><col class="c0">${S.map(()=>'<col>').join('')}<col class="gap"><col class="rl"></colgroup><thead><tr><th>Substat</th>${S.map(s=>`<th class="${s===st.star?'on':''}">${s}★</th>`).join('')}${railHead()}</tr><tr class="lim"><td>Rarities</td>${S.map((s,j)=>`<td class="${s===st.star?'on':''}">${RAR[j]}</td>`).join('')}<td class="gapc"></td><td class="railc"></td></tr><tr class="lim"><td>Most rolls on one substat</td>${S.map((s,j)=>`<td class="${s===st.star?'on':''}">${MAXR[j]}</td>`).join('')}<td class="gapc"></td><td class="railc"></td></tr></thead><tbody>${subRows}</tbody></table></div>
    ${never.length?`<div class="never"><span class="small muted" style="border:0;text-decoration:none;padding-left:0">Never rolls on ${slot[0]}:</span>${never.map(k=>`<span>${ST[k][5]?`<img src="icons/${ST[k][5]}.webp" alt="">`:''}${ST[k][0]}</span>`).join('')}</div>`:''}
    <p class="small muted" style="margin-top:10px">A ${slot[0].toLowerCase()} never rolls a substat that matches its own main stat.</p></div>`;
@@ -386,18 +390,20 @@ function rFix(){
  return {sl,pool,n:Math.min(4,RSTART[rs.rar]+Math.floor(rs.lvl/5))};
 }
 function gradeOf(n,pct){const B=GB[n];if(!B)return null;let best=null,d=1e9;for(const [lo,hi,g] of B){const x=pct<lo?lo-pct:pct>hi?pct-hi:0;if(x<d){d=x;best=g}}return best}
-function judge(k,v,u){ // -> {n,pct,avg,g,over}
- const m=ST[k][4][rs.star-1], maxR=RSTART[rs.rar]+1, flat=!ST[k][1], tol=flat?.5:.0001;
- let n=u!=null&&u!==''?(+u+1):Math.max(1,Math.ceil(v/m-(flat?.5/m:1e-6)));
- let over=false; if(n>maxR){n=maxR;over=true}
- if(u==null||u===''){if(v>n*m+tol*n)over=true}
- const pct=v/m*100; let g=null;
+function judge(k,v,u){ // -> {n,pct,q,g,over}
+ const i=rs.star-1, m=ST[k][4][i], maxR=RSTART[rs.rar]+1, flat=!ST[k][1], tol=flat?.01:.006;
+ let n, over=false;
+ if(u!=null&&u!==''){n=+u+1; if(v>subMax(k,i,n)+tol)over=true}
+ else{n=0;for(let c=1;c<=maxR;c++){if(v<=subMax(k,i,c)+tol){n=c;break}} if(!n){n=maxR;over=true}}
+ const pct=v/m*100, q=v/subMax(k,i,n); let g=null;
  if(GB[n]){ // every mix of 70/80/90/100% rolls that shows this value in game -> its grades
-  const set=new Set(),T=[.7,.8,.9,1];
-  const walk=(left,from,sum)=>{if(!left){const shown=flat?Math.round(m*sum-1e-6):Math.round(m*sum*100)/100;if(flat?shown===v:Math.abs(shown-v)<.006)set.add(gradeOf(n,sum*100));return}for(let q=from;q<4;q++)walk(left-1,q,sum+T[q])};
-  walk(n,0,0); g=set.size?['D','C','B','A','S'].filter(x=>set.has(x)).join('/'):gradeOf(n,pct);
+  const set=new Set(),T=[.7,.8,.9,1],M=[0,1,2,3].map(r=>rollMax(m,r));
+  const walk=(r,from,sum,shown)=>{if(r===n){const ok=flat?Math.round(shown)===v:Math.abs(Math.round(shown*100)/100-v)<.006;if(ok)set.add(gradeOf(n,sum/m*100));return}
+   const f0=(r===1||r>2)?from:0; // keep order-free: tiers non-decreasing within the normal pair and within the repeat rolls
+   for(let t=f0;t<4;t++){const x=T[t]*M[Math.min(r,3)];walk(r+1,t,sum+x,shown+(flat?Math.round(x-1e-6):x))}};
+  walk(0,0,0,0); g=set.size?['D','C','B','A','S'].filter(x=>set.has(x)).join('/'):gradeOf(n,pct);
  }
- return {n,pct,avg:pct/n,g,over};
+ return {n,pct,q,g,over};
 }
 function opt(v,l,sel){return `<option value="${v}"${sel?' selected':''}>${l}</option>`}
 function renderRater(){
@@ -423,17 +429,17 @@ function renderResult(){
  const {n}=rFix(), i=rs.star-1; let tot=0,rolls=0,used=0,warn=[];
  for(let r=0;r<n;r++){const x=rs.subs[r]||{},el=$('ro'+r);if(!el)continue;
   if(!x.k||x.v===''||x.v==null||isNaN(+x.v)||+x.v<=0){el.innerHTML='<span class="muted small">—</span>';continue}
-  const j=judge(x.k,+x.v,x.u); used++; tot+=j.pct; rolls+=j.n;
-  el.innerHTML=`<span class="gchip ${j.g?'g'+j.g.slice(-1):''}${j.g&&j.g.length>1?' two':''}" title="${j.g&&j.g.length>1?'Small flat stats round in game, so this value fits either grade':''}">${j.g||'?'}</span><span class="rinfo"><b>${j.n} roll${j.n>1?'s':''}</b> · avg ${Math.round(j.avg)}%${j.over?' <em class="warn">above the usual max</em>':''}</span>`;}
+  const j=judge(x.k,+x.v,x.u); used++; tot+=Math.min(j.q,1)*j.n; rolls+=j.n;
+  el.innerHTML=`<span class="gchip ${j.g?'g'+j.g.slice(-1):''}${j.g&&j.g.length>1?' two':''}" title="${j.g&&j.g.length>1?'Small flat stats round in game, so this value fits either grade':''}">${j.g||'?'}</span><span class="rinfo"><b>${j.n} roll${j.n>1?'s':''}</b> · ${Math.round(Math.min(j.q,1)*100)}% of the max${j.n>3?' (about)':''}${j.over?' <em class="warn">higher than '+j.n+' roll'+(j.n>1?'s':'')+' can reach: check the stars and the value</em>':''}</span>`;}
  const ev=Math.floor(rs.lvl/5), extra=Math.max(0,RSTART[rs.rar]+ev-4), left=4-ev;
  const upSeen=rs.subs.slice(0,n).reduce((a,x)=>{if(!x.k||!x.v)return a;return a+judge(x.k,+x.v,x.u).n-1},0);
  if(used===n&&n&&upSeen!==extra)warn.push(`The values add up to ${upSeen} upgrade${upSeen===1?'':'s'}, but a ${rs.rar} at level ${rs.lvl} has had ${extra}. Set the upgrades by hand if the game shows them.`);
  const mk=rs.main,p=ST[mk][1];
  const now=mainAt(mk,i,rs.lvl), max=mainAt(mk,i,20);
- const avg=rolls?tot/rolls:null, score=avg==null?null:Math.max(0,Math.min(100,Math.round((avg-70)/30*100)));
+ const avg=rolls?tot/rolls*100:null, score=avg==null?null:Math.max(0,Math.min(100,Math.round((avg-70)/30*100)));
  const leftTxt=left<=0?'Fully upgraded.':`${left} upgrade${left>1?'s':''} left (levels ${[5,10,15,20].filter(L=>L>rs.lvl).join(', ')}): `+(()=>{const newS=Math.max(0,Math.min(left,4-Math.min(4,RSTART[rs.rar]+ev)));const more=left-newS;return [newS?`${newS} new substat${newS>1?'s':''}`:'',more?`${more} extra roll${more>1?'s':''}`:''].filter(Boolean).join(' and ')+'.'})();
  $('rsum').innerHTML=`
-  <div class="rscore"><span class="lbl">Roll score</span><b class="goldt">${score==null?'—':score}</b><span class="small muted">${avg==null?'Enter substat values to rate the piece.':`average roll ${Math.round(avg)}% of max · 0 = every roll at 70%, 100 = every roll at max`}</span></div>
+  <div class="rscore"><span class="lbl">Roll score</span><b class="goldt">${score==null?'—':score}</b><span class="small muted">${avg==null?'Enter substat values to rate the piece.':`rolls average ${Math.round(avg)}% of their max · 0 = every roll at 70%, 100 = every roll at max`}</span></div>
   <div class="rfacts"><div><span class="lbl">Main stat</span><p><b>${ST[mk][0]} ${fmt(now,p)}</b>${rs.lvl<20?` now, <b>${fmt(max,p)}</b> at level 20`:' (max level)'}</p></div>
    <div><span class="lbl">Still to come</span><p>${leftTxt}</p></div></div>
   ${warn.map(w=>`<p class="small warn">${w}</p>`).join('')}`;
