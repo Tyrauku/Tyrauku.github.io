@@ -293,17 +293,17 @@ const sp=[4,6,9,12,15,20], spS=[1,1,1,2,3,4], spSub=[3,3,3,6,9,11];
 // key: label, percent?, main L0 by star, main step by star, substat max roll by star, stat icon
 const ST={
  atkp:['ATK%',1,pL,pS,pc,'attack'], defp:['DEF%',1,pL,pS,pc,'defense'], hpp:['HP%',1,pL,pS,pc,'health'],
- cr:['Crit Rate',1,[null,1.8,2.7,3.6,4.5,6],pS,[1,1.4,1.8,2.2,3.2,4.3],'criticalRate'],
- cd:['Crit DMG',1,[null,3.2,3.8,4.8,6,8],[null,.5,.7,.8,1.2,1.6],[1.2,1.6,2.1,2.6,3.8,5],'criticalDamage'],
+ cr:['Crit Rate',1,[1.1,1.8,2.7,3.6,4.5,6],pS,[1,1.4,1.8,2.2,3.2,4.3],'criticalRate'],
+ cd:['Crit DMG',1,[2.6,3.2,3.8,4.8,6,8],[.4,.5,.7,.8,1.2,1.6],[1.2,1.6,2.1,2.6,3.8,5],'criticalDamage'],
  atk:['ATK',0,[20,22,26,30,48,70],[2,3,4,5,7,9],[7,9,12,15,21,29],'attack'],
  def:['DEF',0,[20,22,26,30,48,70],[2,3,4,5,7,9],[7,9,12,15,21,29],'defense'],
  hp:['HP',0,[200,220,260,300,480,700],[20,30,40,50,70,90],[70,90,120,150,210,290],'health'],
- acc:['ACC',0,[null,12,18,24,30,40],[null,2,2,4,6,8],[5,6,7,12,17,23],'accuracy'],
- res:['RES',0,[null,12,18,24,30,40],[null,2,2,4,6,8],[5,6,7,12,17,23],'resistance'],
+ acc:['ACC',0,[8,12,18,24,30,40],[2,2,2,4,6,8],[5,6,7,12,17,23],'accuracy'],
+ res:['RES',0,[8,12,18,24,30,40],[2,2,2,4,6,8],[5,6,7,12,17,23],'resistance'],
  combo:['Combo SPD',0,sp,spS,spSub,'comboSpeed'], sspd:['Skill SPD',0,sp,spS,spSub,'skillSpeed'],
  srec:['Skill RECOV',0,sp,spS,spSub,'skillRecovery'],
- mana:['Mana Gen',0,[null,6,9,12,15,20],spS,spSub,'manaGeneration'], inst:['Instinct',0,[null,6,9,12,15,20],spS,spSub,'instinct'],
- move:['Move SPD',0,[null,6,9,12,15,20],spS,null,null]
+ mana:['Mana Gen',0,[4,6,9,12,15,20],spS,spSub,'manaGeneration'], inst:['Instinct',0,[4,6,9,12,15,20],spS,spSub,'instinct'],
+ move:['Move SPD',0,[4,6,9,12,15,20],spS,null,null]
 };
 const ALLSUB=['atkp','defp','hpp','cr','cd','atk','def','hp','acc','res','combo','sspd','srec','mana','inst'];
 const P3=['atkp','defp','hpp'], SP4=['combo','sspd','srec','mana'];
