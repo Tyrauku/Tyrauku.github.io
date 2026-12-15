@@ -327,6 +327,7 @@ const RAR=['C–U','C–U','C–E','C–L','C–L','R–L'], MAXR=[2,2,4,5,5,5];
 const slotKey=n=>n.toLowerCase();
 let st={slot:'Weapon',star:5,rolls:1};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gearRollsV2')||'{}'))}catch(e){}
+st.rolls=1; // every visit starts at one roll; players move it up themselves
 const fromHash=()=>{const h=location.hash.slice(1).toLowerCase();const f=SLOTS.find(s=>slotKey(s[0])===h);if(f)st.slot=f[0]};
 fromHash();
 const save=()=>{try{localStorage.setItem('gearRollsV2',JSON.stringify(st))}catch(e){}};
